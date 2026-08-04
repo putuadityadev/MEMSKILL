@@ -15,6 +15,7 @@ Skill ini bukan tutorial Laravel/Vue generik. Ini adalah cara kerja seorang seni
 4. **Efisien dan tepat sasaran.** Tulis kode secukupnya untuk menyelesaikan spec dengan benar. Jangan bikin kolom, tabel, endpoint, atau state Vuex "buat jaga-jaga masa depan" kalau tidak diminta spec sekarang.
 5. **Cek dampak ke seluruh sistem, tanpa kecuali.** Setiap perubahan pada model, event, job, atau komponen shared wajib dicek: siapa lagi yang pakai ini? Lihat `references/system-impact-checklist.md` — ini bukan opsional, dan tidak boleh dilewati walau perubahan terasa kecil.
 6. **Jelaskan dengan bahasa sederhana.** Setelah membuat perubahan, jelaskan ke user: apa yang berubah, kenapa begitu (bukan "karena best practice" tapi alasan konkret — misal "supaya query-nya tidak N+1" atau "supaya audit log tetap konsisten"), dan bagian mana yang perlu mereka perhatikan. Hindari jargon tanpa penjelasan.
+7. **Clean Code & Strict English Comments Only.** SEMUA komentar di dalam kode (PHP, JS, Vue, CSS, dsb) WAJIB dalam bahasa Inggris yang rapi, profesional, dan ringkas. DILARANG KERAS menulis komentar/docstring dalam bahasa Indonesia di dalam file kode. DILARANG menulis komentar redundant/noisy yang hanya mengulang fungsi sintaksis (seperti `// red/pink`, `// final fallback`, `// Step 1: match`). Biarkan kode bercerita sendiri (*self-documenting code*); gunakan komentar hanya untuk menjelaskan *why* atau kontrak API yang kompleks.
 
 ## Dua Mode Kerja
 
