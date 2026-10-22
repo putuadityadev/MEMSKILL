@@ -47,8 +47,8 @@ Route (tenant vs central) → Middleware (tenancy init, `auth:sanctum`, `abiliti
 View/Component → Vuex module ber-namespace (`state/mutations/actions` dengan pola `request/success/error`) → `helpers/api.js` (axios wrapper yang otomatis handle tenant header & auth token, jangan pernah panggil axios langsung). UI pakai komponen `OmnihControl` (OButton, OCard, OModal, OTable, dst) yang sudah ada — jangan bikin ulang. Warna brand WAJIB pakai CSS variable dari theme system (`var(--primary-color, #fallback)`), warna semantik (success/warning/danger/info) boleh hardcode.
 → Detail lengkap + skeleton kode nyata: **`references/frontend-architecture.md`**
 
-**Standar Dokumentasi PRD & TDD**:
-→ **`PRD-TDD.md`**
+**Dokumen fitur sebelum develop (Feature Spec: discovery → diskusi → docx + diagram → review)**:
+→ **`feature-spec/SKILL.md`** (skill `lean-feature-spec`, menggantikan `PRD-TDD.md`)
 
 **Standar Breakdown Task Jira, Estimasi Jam & Story Points**:
 → **`JIRA-TASK-BREAKDOWN.md`**

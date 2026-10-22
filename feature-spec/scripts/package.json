@@ -1,0 +1,17 @@
+{
+  "name": "feature-spec-tooling",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Excalidraw-style diagrams and polished .docx Feature Specs for the lean-feature-spec skill",
+  "scripts": {
+    "example:diagrams": "node examples/diagrams.example.js out/img",
+    "example:spec": "node examples/spec.example.js out/FeatureSpec-Example.docx out/img",
+    "example": "npm run example:diagrams && npm run example:spec",
+    "render": "./render_check.sh out/FeatureSpec-Example.docx out/render"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "docx": "^9.13.0",
+    "roughjs": "^4.6.6"
+  }
+}
