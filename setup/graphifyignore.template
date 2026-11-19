@@ -1,0 +1,36 @@
+# Secrets and credentials: never index.
+# Keep these patterns narrow: broad globs like *password* would also drop real
+# source files (ResetPassword.vue, OAuthPasswordDomain.php).
+*credentials*/
+ssh-keys/
+passwords.txt
+*.env
+.env*
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+id_rsa*
+id_ed25519*
+*adminsdk*.json
+*google-services.json
+*GoogleService-Info.plist
+*.keystore.properties
+mobile-configs/secrets/
+*Zone.Identifier
+
+# Dependencies and build output
+node_modules/
+vendor/
+dist/
+build/
+storage/
+bootstrap/cache/
+public/build/
+android/app/build/
+ios/App/Pods/
+*.min.js
+*.map
+*.log
+*.zip
