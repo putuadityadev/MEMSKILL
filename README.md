@@ -3,20 +3,20 @@
 Satu skill yang membuat AI agent apapun (Claude Code, Antigravity, Cursor, Codex, Copilot) bekerja seperti senior engineer di codebase membership (`membership-api` Laravel + `membership-vue` Vue). Tag `@MEMSKILL/SKILL.md` di prompt, dan agent otomatis menjalankan:
 
 ```
-Route  →  Navigate        →  Decide         →  Build        →  Verify           →  Report
-mode      knowledge graph    lean ladder       pola arsitektur  impact checklist    format standar
-          (graphify)         (ponytail)        codebase         + self-review
+Route  →  Navigate        →  Decide         →  Build        →  Verify           →  Report  →  Ship & Sync
+mode      knowledge graph    lean ladder       pola arsitektur  impact checklist    format     git + Jira +
+          (graphify)         (ponytail)        codebase         + self-review       standar    Google Sheet
 ```
 
-| Engine | Apa yang dilakukan | File |
+| Skill / Engine | Apa yang dilakukan | File |
 |---|---|---|
 | Navigate | Cari kode relevan & semua consumer lewat knowledge graph, bukan grep buta | `references/codebase-navigation.md` |
 | Lean | Solusi terkecil yang lengkap; tolak abstraksi/kolom/endpoint spekulatif | `references/lean-ladder.md` |
 | Standards | Pola Controller → Validator → Domain → Model, Vuex, OmnihControl, tenant safety | `references/backend-architecture.md`, `references/frontend-architecture.md` |
 | Verify | Event/listener, job, cache, kontrak API, consumer frontend | `references/system-impact-checklist.md` |
 | Review | Review diff / audit repo dengan temuan bernomor & bukti konkret | `references/code-review.md` |
-
-Sub-skill: `feature-spec/SKILL.md` (dokumen fitur .docx + diagram) dan `JIRA-TASK-BREAKDOWN.md` (breakdown tiket & story point).
+| Feature Spec | Discovery codebase → diskusi keputusan → dokumen `.docx` + diagram di `docs/specs/` | `feature-spec/SKILL.md` |
+| Sprint & Sync | Grooming backlog/bug, Sprint Planning Senin, Jira breakdown (`MEM`), & sync Google Sheets (`gsheets`) | `sprint-planning/SKILL.md` |
 
 ## Setup (sekali per laptop)
 
@@ -56,8 +56,10 @@ Buka **root workspace** di agent, lalu:
 @MEMSKILL/SKILL.md review perubahan yang belum di-commit di membership-api
 @MEMSKILL/SKILL.md audit modul tiering, apa yang harus dibereskan dulu?
 @MEMSKILL/SKILL.md gimana alur poin dari transaksi sampai tier naik?
-@MEMSKILL/SKILL.md bikin feature spec untuk referral program
-@MEMSKILL/SKILL.md breakdown task Jira untuk spec ini
+@MEMSKILL/feature-spec/SKILL.md bikin feature spec untuk referral program
+@MEMSKILL/sprint-planning/SKILL.md susun sprint planning Senin depan dari backlog + task overlap
+@MEMSKILL/sprint-planning/SKILL.md catat bug/request dari chat ini ke Jira dan backlog sheet
+@MEMSKILL/SKILL.md oke aman, commit lalu update status Jira & log jam hari ini di sheet
 ```
 
 Tingkat "lean" bisa diatur di prompt: `lean lite` (bangun apa adanya, cuma kasih saran versi lebih kecil), default `full`, atau `lean ultra` (agent juga mempertanyakan bagian permintaan yang tidak perlu).

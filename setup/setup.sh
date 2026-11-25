@@ -54,11 +54,13 @@ say "Registering skills"
 if has_agent claude; then
   link_skill .claude/skills membership-fullstack-standards "../../$SKILL_FOLDER"
   link_skill .claude/skills lean-feature-spec "../../$SKILL_FOLDER/feature-spec"
+  link_skill .claude/skills membership-sprint-planning "../../$SKILL_FOLDER/sprint-planning"
 fi
 if has_agent antigravity; then
   # .agents/skills is read by Antigravity and by other Agent-Skills compatible tools.
   link_skill .agents/skills membership-fullstack-standards "../../$SKILL_FOLDER"
   link_skill .agents/skills lean-feature-spec "../../$SKILL_FOLDER/feature-spec"
+  link_skill .agents/skills membership-sprint-planning "../../$SKILL_FOLDER/sprint-planning"
 fi
 
 # Always-on rules. AGENTS.md covers Codex, Cursor, Copilot, Windsurf and Antigravity;

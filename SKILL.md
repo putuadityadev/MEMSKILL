@@ -28,8 +28,8 @@ Codebase adalah source of truth, tapi belum 100% best practice. Tujuan skill ini
 | Error, behavior salah, data tidak sesuai, lambat — pada fitur yang sudah ada | **Bug Fix** | navigation → lean-ladder → architecture file yang relevan → checklist (singkat) |
 | Fitur baru, perubahan besar alur, endpoint/tabel/halaman baru | **Feature** | navigation → lean-ladder → architecture → checklist (penuh) |
 | "review", "cek PR/diff/commit ini", "audit", "cari bloat/utang" | **Review / Audit** | `references/code-review.md` (+ navigation untuk baca caller) |
-| "bikin spec/PRD/TDD/dokumen fitur" | **Feature Spec** | `feature-spec/SKILL.md` |
-| "breakdown task", "tiket Jira", "story point", "estimasi" | **Jira** | `JIRA-TASK-BREAKDOWN.md` |
+| "bikin spec/PRD/TDD/dokumen fitur" | **Feature Spec** | `feature-spec/SKILL.md` (`lean-feature-spec`) |
+| "sprint planning", "grooming", "backlog", "breakdown task", "tiket Jira", "story point", "update sheet", "log jam" | **Planning & Sync** | `sprint-planning/SKILL.md` (`membership-sprint-planning`) |
 | Pertanyaan "gimana X bekerja", "di mana Y", arsitektur | **Explain** | navigation saja, jawab dengan bukti `file:line` |
 
 Kalau satu prompt mencakup beberapa mode (misal "fix bug ini lalu review"), jalankan berurutan. Hanya load reference yang dibutuhkan mode itu — jangan baca semuanya.
@@ -77,6 +77,14 @@ Tutup setiap pekerjaan dengan format ini, bahasa sederhana, tanpa jargon yang ti
 **Sengaja tidak dikerjakan / belum dicek:** <1-2 baris: fitur yang dilewati (lean), hal yang tidak bisa diverifikasi, risiko>
 ```
 
+### Fase 6 — Ship & Sync (Git + Jira + Google Sheets)
+
+Jalankan fase ini setelah hasil kerja disetujui / selesai dites (atau saat user mulai mengerjakan tiket `MEM-xxxx`):
+
+1. **Mulai task** (`"Kerjakan MEM-xxxx"`): ikuti `sprint-planning/SKILL.md` Mode 4A untuk memindahkan status tiket Jira & baris Google Sheets ke `In Progress`.
+2. **Selesai & disetujui user** (`"Oke aman, commit"`): ikuti `sprint-planning/SKILL.md` Mode 4B untuk menjalankan `git commit` (`[MEM-xxxx] ...`), transisi status Jira + post komentar ringkasan Fase 5, serta update status & log jam kerja hari ini (`YYYY-MM-DD`) di Google Sheets.
+3. **Hotfix / bug dadakan di luar sprint**: jika perubahan belum punya tiket sprint aktif, tanyakan ke user apakah mau dibuatkan tiket `Bug` di Jira dan ditambahkan ke sprint berjalan di Google Sheets.
+
 ## Urutan prioritas kalau aturan bertabrakan
 
 1. **Keamanan & integritas data** — tenant safety, otorisasi, transaksi, audit log, validasi input (bagian Non-negotiable di bawah).
@@ -108,7 +116,7 @@ View/Component → Vuex module ber-namespace (`request/success/error`) → `help
 
 **Sub-skill:**
 - Dokumen fitur (discovery → diskusi → docx + diagram → review): **`feature-spec/SKILL.md`** (`lean-feature-spec`)
-- Breakdown task Jira, estimasi jam & story points: **`JIRA-TASK-BREAKDOWN.md`** (`jira-task-breakdown`)
+- Sprint planning, grooming backlog/bug, Jira breakdown & sinkronisasi Google Sheets: **`sprint-planning/SKILL.md`** (`membership-sprint-planning`)
 
 ## Non-negotiable backend — bagian dari definisi "selesai"
 

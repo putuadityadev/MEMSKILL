@@ -82,7 +82,7 @@ Tujuan: dokumen final yang rapi, lean, dan lengkap.
 1. Isi kerangka 13 bagian sesuai `references/document-blueprint.md` (pakai `templates/feature-spec-outline.md` sebagai checklist isi).
 2. Tentukan diagram yang dibutuhkan (`references/visual-style-guide.md` → "Diagram mana untuk apa"), lalu buat dengan `scripts/lib/sketch.js`.
 3. Tulis konten dokumen sebagai script Node memakai `scripts/lib/docx-kit.js`. Mulai dari `scripts/starters/` (kerangka 13 bagian + contoh setiap jenis diagram). Contoh lengkap kualitas target: `scripts/examples/spec.example.js` + `scripts/examples/diagrams.example.js`.
-4. Simpan ke folder dokumentasi project (default: `docs/FeatureSpec-<Nama-Fitur>.docx`).
+4. Simpan ke folder dokumentasi project (default: `docs/specs/FeatureSpec-<Nama-Fitur>.docx`).
 5. Jika user minta file lama diganti/dihapus: lihat isinya dulu, pastikan itu target yang benar, baru hapus.
 
 Panduan langkah-demi-langkah tooling: `scripts/README.md`.
