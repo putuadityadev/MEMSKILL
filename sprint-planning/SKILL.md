@@ -66,7 +66,10 @@ Pakai mode ini setiap awal siklus sprint 2 minggu (10 hari kerja: Senin–Jumat 
 1. **PIC tetap**: `Adit`, `Kadek Angga` (`Angga`), `Galang`.
 2. **Kapasitas & Granularitas Estimasi**:
    - 9 hari eksekusi (setelah Senin `"P"`) × 8 jam = 72 jam kotor; **target kapasitas realistis ~60h per PIC** (kurangi `8h` untuk setiap hari `Libur` atau `C` cuti).
-   - **Estimasi (`Col J`)**: Kelipatan setengah hari (`4h`) dan 1 hari (`8h`) untuk dev stories (`4h`, `8h`, `12h`, `16h`, ...), dan **1 Story dedicated `QA Testing & Reviews` per Epic dengan rumus `Total Dev Hours / 2`** (mengalokasikan QA testing, QA review, sekaligus buffer revisi dev; dev stories tetap melalui `In Progress -> Review` untuk technical code review oleh Lead `-> Done`).
+   - **Estimasi (`Col J`)**: Kelipatan setengah hari (`4h`) dan 1 hari (`8h`) untuk dev stories (`4h`, `8h`, `12h`, `16h`, ...), dan **1 Story dedicated `QA Testing & Reviews` per Epic dengan rumus `(Jam dev story yang wajib QA) / 2`** (mengalokasikan QA testing, QA review, sekaligus buffer revisi dev; dev stories tetap melalui `In Progress -> Review` untuk technical code review oleh Lead `-> Done`).
+   - **Estimasi realistis, bukan optimis** (estimasi ketat sering bikin overdue): pakai sisa kapasitas sampai ~60h untuk melonggarkan task berisiko, bukan untuk menambah task baru. Naikkan satu tingkat (`4h → 8h`, `8h → 12h`) untuk task yang menyentuh multi-tenant/queue, data poin/uang (replay, migrasi), atau ≥4 file lintas BE+FE. Bug tanpa estimasi di Jira minimal `8h`. Samakan `timetracking` + SP di Jira dengan angka di sheet.
+   - **Jalur QA vs Verifikasi mandiri** (sejak Sprint II DEC 2026): tidak semua story butuh QA. **Wajib QA**: alur yang dipakai user, poin/uang/voucher, data antar-tenant, API partner. **Verifikasi mandiri** (tanpa jam QA): config/infra, dokumentasi, log internal, dan perbaikan teknis yang tidak terlihat user. Developer melampirkan bukti (unit test/screenshot/log) dan tetap lewat code review Lead. Tandai `Verifikasi mandiri` di `Col H`. Kalau seluruh story di Epic masuk verifikasi mandiri, Story QA diganti Story `Self-Verification: <Nama Epic>` (dikerjakan PIC sendiri, estimasi kecil ~`4h`), jangan tetap berjudul `QA Testing & Reviews`. Detail di `references/jira-standards.md`.
+   - **Bug standalone** (tanpa parent Epic) dikelompokkan di sheet sebagai `Bug Fixes (Standalone)` per PIC, bukan dibungkus Epic tematik gabungan. Grup ini **tidak punya Story `QA Testing & Reviews`**: tiap bug masuk QA sendiri lewat status tiketnya, dan waktu QA/revisi sudah termasuk di estimasi bug.
    - **Arti `Overlap` (`Col H`)**: Hanya diberikan pada task yang secara estimasi **tidak muat selesai di sprint berjalan** (sebagai acuan sprint berikutnya). Task yang muat di sprint aktif **tidak** ditandai `Overlap`.
 3. **Breakdown Task, Story Points (`Col I`), & Struktur Lean Spec**: Pecah tiap fitur/request menjadi Story yang jelas DoD-nya + Subtask todo-list ringkas. Full Lean Spec ditaruh di deskripsi **Epic** (set `customfield_10017` warna Jira sesuai palet sheet; tutup Epic ke `Done` jika semua child stories sudah `Done`). Di sheet, tiap baris mengarah ke tiket level **Story/Bug** (bukan Subtask), isi `SP` (`Col I`), `Total SP` (`Col U`), `Total H` (`Col V`), dan checklist `Kelengkapan` (`Col W..Y`: `Spec`, `Jira Task`, `Kesiapan PIC`), dengan background pastel unik per Epic (`Col A` bold hitam + sel jam aktif `L..T` senada, key Jira **bold**, dan full solid borders).
 4. **Alokasi Harian (`K..T`) — Aturan Sequential 8h/Day Bin-Packing**:
@@ -117,12 +120,18 @@ Mode ini dipanggil saat mulai mengerjakan tiket atau di akhir pengerjaan kode (*
    - Transisikan Sub-task ke `Done` (dan jika seluruh sub-task dev selesai, transisikan parent Story ke status review/QA sesuai workflow board `MEM`).
    - Tambahkan komentar ringkas pada tiket Jira via `addOrEditJiraIssueComment` berisi: file yang berubah, ringkasan verifikasi (hasil checklist/test), dan hash commit.
 3. **Update Google Sheets**:
-   - Ubah kolom `Status` (`Col D`) ke `Review` / `QA` / `Done`.
-   - **Catat jam kerja hari ini** di kolom tanggal yang sesuai dengan hari eksekusi (cocokkan header tanggal `YYYY-MM-DD` di baris sub-header blok sprint aktif, lalu update sel `Col J..S` tanpa menimpa sel lain).
+   - Ubah kolom `Status` (`Col E`) ke `Review` / `QA` / `Done`.
+   - **Catat jam kerja hari ini** di kolom tanggal yang sesuai dengan hari eksekusi (cocokkan header tanggal di baris sub-header blok sprint aktif, lalu update sel `Col L..T` tanpa menimpa sel lain).
 4. **Cek Unplanned Hotfix**:
    - Jika pekerjaan yang baru selesai adalah hotfix/bug di luar daftar sprint aktif (belum punya `MEM-xxxx`), **tanyakan ke user**:
      *"Perubahan ini belum tercatat di sprint aktif. Mau langsung saya buatkan tiket Bug di Jira (`MEM`) dan tambahkan ke baris sprint hari ini di Google Sheets?"*
    - Jika user menjawab ya, jalankan Mode 1 + isi jam hari ini di blok sprint aktif.
+
+### C. Sinkron Status Jira → Google Sheet (`"cek Jira, update sheet"`)
+1. Baca sprint aktif via `searchJiraIssuesUsingJql` (`project = MEM AND sprint in openSprints()`; hasil besar tersimpan ke file, olah dengan `python3`/`jq`).
+2. Bandingkan `Status` dan daftar key dengan tab sprint aktif. Tampilkan selisih ke user, lalu update hanya sel `Status` yang berbeda.
+3. Task Done di Jira yang belum ada di sheet: **jika epic-nya sudah ada di sprint, masukkan ke grup epic itu** (bukan blok `UNPLANNED`); jika tidak, masukkan ke blok `ADDITIONAL / UNPLANNED`.
+4. **Ikuti 3D di `references/gsheets-sprint-schema.md`** sebelum menulis: dropdown `strict: true` (chip), `SP` dan jam sebagai angka, jangan hapus rumus Total, lalu verifikasi dengan `inspect-cell`.
 
 ---
 

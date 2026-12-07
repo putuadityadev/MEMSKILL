@@ -118,6 +118,17 @@ View/Component → Vuex module ber-namespace (`request/success/error`) → `help
 - Dokumen fitur (discovery → diskusi → docx + diagram → review): **`feature-spec/SKILL.md`** (`lean-feature-spec`)
 - Sprint planning, grooming backlog/bug, Jira breakdown & sinkronisasi Google Sheets: **`sprint-planning/SKILL.md`** (`membership-sprint-planning`)
 
+## URL Environment — pakai domain ini, jangan `localhost:<port>`
+
+Semua panduan test, dokumen QA, dan instruksi ke user memakai domain di bawah. Jangan menulis `localhost:8000` / `localhost:8081`: request ke port langsung tidak cocok dengan central/tenant domain sehingga route Extranet & tenant balas 404.
+
+| Aplikasi | Lokal | Staging |
+|---|---|---|
+| Extranet (root admin, central) | `http://extranet.localhost` | `https://extranet-membership.omnihotelier.net` |
+| Admin UI tenant (contoh Jeevawasa) | `http://jeevawasa.localhost` | `https://jeevawasa.omnihotelier.net` |
+
+Tenant lain mengikuti pola yang sama (`<tenant>.localhost` / `<tenant>.omnihotelier.net`); cek tabel `domains` di DB central kalau ragu.
+
 ## Non-negotiable backend — bagian dari definisi "selesai"
 
 Kalau salah satu terlewat, fitur belum selesai walau endpoint-nya "jalan":

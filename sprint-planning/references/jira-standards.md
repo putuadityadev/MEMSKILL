@@ -124,7 +124,7 @@ Seluruh **Lean Spec** teknis berbasis verifikasi codebase (Overview, Goal, Root 
 <h2>4. Story Breakdown &amp; Estimation Formula</h2>
 <ul>
   <li><p>Daftar Story/Bug dev berdasar item request/fitur (<code>Xh</code>).</p></li>
-  <li><p>Dedicated Story <strong><code>QA Testing &amp; Reviews</code></strong>: <code>Total Dev Hours / 2</code>.</p></li>
+  <li><p>Dedicated Story <strong><code>QA Testing &amp; Reviews</code></strong>: <code>(Jam dev story wajib QA) / 2</code>. Story jalur verifikasi mandiri tidak dihitung.</p></li>
 </ul>
 
 <h2>5. High-Level Acceptance Criteria</h2>
@@ -157,10 +157,15 @@ Deskripsi Story **tidak perlu mengulang Full Spec panjang**. Fokus pada scope te
 </ul>
 ```
 
-#### Aturan Khusus Story `QA Testing & Reviews` (`Dev / 2`)
+#### Aturan Khusus Story `QA Testing & Reviews` (`Dev wajib QA / 2`)
 - Setiap Epic yang berisi dev stories memiliki **1 Story dedicated `QA Testing & Reviews: <Nama Epic>`**.
-- **Alokasi & Rumus Estimasi**: `Estimate QA Story = (Jumlah Jam Seluruh Story Development di Epic) / 2` — mencakup **eksekusi QA testing, QA review, sekaligus alokasi waktu revisi/bugfix developer** dari temuan QA.
-  - Contoh: Total Dev = `14h` → `QA Testing & Reviews = 7h`; Total Dev = `20h` → `QA Testing & Reviews = 10h`; Total Dev = `26h` → `QA Testing & Reviews = 13h`.
+- **Bug standalone (tanpa parent) tidak dibuatkan Story QA.** Tiap bug masuk QA sendiri lewat status tiketnya; waktu QA dan revisi sudah termasuk di estimasi bug.
+- **Pilah dulu jalurnya per story** (sejak Sprint II DEC 2026):
+  - **Wajib QA (tim QA)**: alur yang dipakai user, poin/uang/voucher, data antar-tenant, API partner.
+  - **Verifikasi mandiri (tanpa jam QA)**: config/infra, dokumentasi, log internal, perbaikan teknis yang tidak terlihat user. Developer melampirkan bukti verifikasi (unit test/screenshot/log) di tiket dan tetap lewat code review Lead (`Review`). Di sheet ditandai `Verifikasi mandiri` pada `Col H`.
+- **Alokasi & Rumus Estimasi**: `Estimate QA Story = (Jumlah Jam Story Development yang wajib QA di Epic) / 2` — mencakup **eksekusi QA testing, QA review, sekaligus alokasi waktu revisi/bugfix developer** dari temuan QA.
+  - Contoh: Dev wajib QA = `20h`, dokumentasi `4h` → `QA Testing & Reviews = 10h` (dokumentasi tidak dihitung).
+  - Jika seluruh story di Epic masuk verifikasi mandiri (mis. hardening akun/log), Story QA diganti **`Self-Verification: <Nama Epic>`** yang dikerjakan PIC sendiri dengan estimasi kecil (~`4h`). Jangan tetap memakai judul `QA Testing & Reviews`.
 - Story dev tetap melalui `In Progress -> Review` (technical review Lead) `-> Done`, sementara fase QA & revisi temuan QA ditrack lewat Story QA khusus ini.
 
 ### C. Template Deskripsi: Bug

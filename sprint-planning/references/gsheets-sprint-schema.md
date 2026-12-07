@@ -31,12 +31,12 @@ Dokumen ini mendefinisikan struktur tabel Sprint Planning yang dipakai tim Membe
 | **B** | `1` | `Story / Task` | Judul Story / Task / Bug dalam **Bahasa Inggris** (ringkas sesuai Jira, **tanpa** menuliskan `MEM-xxxx`). Header `Story / Task` dipakai agar fleksibel menampung Story, Bug fixing, maupun tipe Task lain di dalam satu Epic. |
 | **C** | `2` | `Goals` | Daftar poin singkat dalam **Bahasa Indonesia** format bullet list (`- ...`), langsung ke inti (tidak deskriptif panjang), **tanpa** menuliskan issue key `MEM-xxxx`. |
 | **D** | `3` | `Jira` | Daftar tiket Jira (`MEM-xxxx`) di level **Story** (atau Bug standalone) dengan **format Bold** dan **embedded clickable hyperlink** langsung ke `https://omnih-membership.atlassian.net/browse/MEM-xxxx`. **Aturan wajib:** setiap baris sprint harus mengarah ke **Story-level (atau Bug)** — jangan menaruh/memecah key Subtask sebagai baris terpisah di sheet. Jika belum punya tiket, isi `Belum ada tiket`. |
-| **E** | `4` | `Status` | Dropdown valid: `Todo`, `In Progress`, `Done` *(atau status tracking lain bila diperlukan)*. |
+| **E** | `4` | `Status` | Dropdown chip strict, sama dengan status Jira: `Todo`, `In Progress`, `Review`, `QA`, `Hold`, `Done`. |
 | **F** | `5` | `Priority` | Dropdown valid: `High`, `Medium`, `Low`. |
 | **G** | `6` | `PIC` | Nama developer sprint: `Adit`, `Kadek Angga` (atau `Angga`), `Galang`. **Catatan wajib:** `Angga` / `Kadek Angga` pada kolom PIC Sprint selalu merujuk ke developer **Kadek Angga** (`712020:bbf66e4c-6ee7-45b9-a606-91da3012f0e3`), **bukan** CTO **Anggha Sanjaya Tantosa** (`62cfde7310fcc6f7ae3ec60c`). Untuk tiket milik CTO (di tab `Bugs` / `Backlog`), tulis eksplisit `"Anggha (CTO)"`. |
 | **H** | `7` | `Note` | Catatan konteks singkat (`Overlap`, `Parrarel`, `Review`, `QA / Deploy`, `Req Jeevawasa`, `Req COO`, `Req CS`, `Bug DEV`, dll.) — **tanpa** issue key. **Arti `Overlap`:** HANYA dipasang pada task yang secara estimasi **tidak muat selesai di sprint berjalan** sehingga menjadi acuan carry-over untuk sprint depan. Jika task muat di slot 9 hari sprint aktif, **jangan** diberi label `Overlap`. |
 | **I** | `8` | `SP` | Story Points per Story (angka `1`, `2`, `3`, `5`, atau `8`). |
-| **J** | `9` | `Estimate` | Estimasi total task (umumnya kelipatan `4h`/`8h`; untuk dedicated QA story = `Dev / 2`). |
+| **J** | `9` | `Estimate` | Estimasi total task (umumnya kelipatan `4h`/`8h`; untuk dedicated QA story = `Dev wajib QA / 2`, story `Verifikasi mandiri` tidak dihitung — lihat `jira-standards.md`). |
 | **K** | `10` | `Man Hours` | Header `K1:T1` di-merge untuk `Man Hours`. Kolom `K` adalah hari Senin pertama (Sprint Planning Day): sub-header tanggal di `K2`, dan semua baris task di `K3+` diisi penanda `"P"` (Planning — **bukan** jam eksekusi). Sel `K..T` yang belum dialokasikan berlatar **putih bersih (`#FFFFFF`)**. |
 | **L..T** | `11..19` | *(9 Hari Eksekusi)* | Sel jam kerja harian untuk 9 hari eksekusi (Selasa M1 s/d Jumat M2): angka jam (`8`, `6`, `4`, `2`, dst.), `C` (Cuti), atau `Libur`. **Styling wajib:** sel yang terisi jam eksekusi **WAJIB memakai background color yang sama persis dengan warna Epic baris tersebut** dan **teks hitam (`#000000`)**; sel kosong tetap putih `#FFFFFF`. **WAJIB mengikuti aturan Sequential 8h/Day Bin-Packing** (lihat Bagian 3B). Target kapasitas ideal per PIC adalah **~60h**. |
 | **U** | `20` | `Total SP` | Total Story Points per blok PIC (merged vertikal per PIC, tepat sebelum `Total H` agar sejajar/align dengan urutan `SP` & `Estimate`) menggunakan formula `=SUM(I_start:I_end)`. |
@@ -70,7 +70,7 @@ Susunan baris di dalam satu tab sprint:
 ### 3B. Aturan Distribusi Jam Harian — Sequential 8h/Day Bin-Packing (WAJIB!)
 
 Saat mengisi atau mengubah matriks `Man Hours` (`Col L..T`, 9 hari kerja aktif setelah `"P"` di `Col K`) untuk setiap PIC:
-1. **Estimasi kelipatan `4h` / `8h`, QA = `Dev / 2`, & kapasitas ~60h**: Gunakan kelipatan setengah hari (`4h`) dan 1 hari (`8h`) pada story dev (dengan dedicated Story `QA Testing & Reviews = Total Dev Hours / 2`). Target kapasitas realistis **~60h per PIC** (task yang melebihi kapasitas sprint ditandai **`Overlap`** di kolom `Note` sebagai acuan sprint berikutnya).
+1. **Estimasi kelipatan `4h` / `8h`, QA = `Dev wajib QA / 2`, & kapasitas ~60h**: Gunakan kelipatan setengah hari (`4h`) dan 1 hari (`8h`) pada story dev (dengan dedicated Story `QA Testing & Reviews = Jam dev wajib QA / 2`; story `Verifikasi mandiri` tidak dihitung). Target kapasitas realistis **~60h per PIC** (task yang melebihi kapasitas sprint ditandai **`Overlap`** di kolom `Note` sebagai acuan sprint berikutnya).
 2. **Isi berurutan per hari sampai genap `8` jam** sebelum berpindah ke kolom tanggal berikutnya — **TIDAK BOLEH** ada hari di tengah jadwal yang totalnya `< 8` kecuali hari terakhir (tail day) atau hari `C`/`Libur`.
 3. **Carry-over sisa slot harian ke Story berikutnya**: Jika Story A menghabiskan `4h` di Hari 1 (tersisa slot `4h`), maka `4h` pertama dari Story B **WAJIB ditaruh di Hari 1** (sehingga total Hari 1 = `4 + 4 = 8h`), lalu sisa jam Story B dilanjutkan ke Hari 2, 3, dst. dengan potongan `8, 8, ...` sampai habis.
 4. **Wajib Repack saat ada perubahan**: Setiap kali menambah Story baru, menghapus Story yang sudah `Done`, atau mengubah `Estimate` di tengah planning, **hitung ulang dan repack seluruh kolom `L..T` milik PIC tersebut** dari baris paling atas hingga bawah agar tidak menyisakan hari bolong (`< 8h`), dan pastikan background warna jam aktif mengikuti warna Epic barisnya.
@@ -85,12 +85,12 @@ Semua baris task di tab sprint (`III NOV 2026+`) **WAJIB** mengikuti matriks for
 
 | Kolom | Nama Header | Horizontal Align | Vertical Align | Wrap Strategy | Font & Style | Warna & Catatan Format |
 |:---:|---|:---:|:---:|:---:|---|---|
-| **A** | `Epic` | `LEFT` | `MIDDLE` | `WRAP` | `Calibri 11 Bold` | Teks `#000000`, background pastel Epic (merged vertikal per Epic) |
+| **A** | `Epic` | `LEFT` | `TOP` | `WRAP` | `Calibri 11 Bold` | Teks `#000000`, background pastel Epic (merged vertikal per Epic). Epic & Goals wajib rata atas, jangan di tengah/bawah |
 | **B** | `Story / Task` | `LEFT` | `MIDDLE` | `WRAP` | `Calibri 11 Regular` | Background `#FFFFFF` |
 | **C** | `Goals` | `LEFT` | `TOP` | `WRAP` | `Calibri 11 Regular` | Background `#FFFFFF` (merged vertikal per Epic) |
 | **D** | `Jira` | `CENTER` | `MIDDLE` | `WRAP` | `Calibri 10 Bold Underline` | Link biru `#1155CC` (`LINKED`), background `#FFFFFF` |
-| **E** | `Status` | `CENTER` | `MIDDLE` | `WRAP` | `Calibri 11 Regular` | Dropdown chip (`ONE_OF_LIST`: `Todo`, `In Progress`, `Done`) |
-| **F** | `Priority` | `CENTER` | `MIDDLE` | `WRAP` | `Calibri 11 Regular` | Dropdown chip (`ONE_OF_LIST`: `Low`, `Medium`, `High`) |
+| **E** | `Status` | `CENTER` | `MIDDLE` | `WRAP` | `Calibri 11 Regular` | Dropdown chip (`ONE_OF_LIST` `strict: true`: `Todo`, `In Progress`, `Review`, `QA`, `Hold`, `Done`; lihat 3D) |
+| **F** | `Priority` | `CENTER` | `MIDDLE` | `WRAP` | `Calibri 11 Regular` | Dropdown chip (`ONE_OF_LIST` `strict: true`: `Low`, `Medium`, `High`; lihat 3D) |
 | **G** | `PIC` | `CENTER` | `MIDDLE` | `WRAP` | `Calibri 11 Regular` | Background `#FFFFFF` |
 | **H** | `Note` | `CENTER` | `MIDDLE` | `WRAP` | `Calibri 11 Regular` (non-italic) | Background `#FFFFFF` |
 | **I** | `SP` | `CENTER` | `MIDDLE` | `OVERFLOW_CELL` | `Calibri 11 Regular` | Angka Story Points, background `#FFFFFF` |
@@ -109,6 +109,21 @@ Semua baris task di tab sprint (`III NOV 2026+`) **WAJIB** mengikuti matriks for
 **Protokol Anti-Regresi Format (WAJIB sebelum `raw-batch`):**
 - Sebelum menulis `updateCells` untuk baris baru atau replan, **WAJIB** jalankan `gsheets readonly inspect-cell` pada 1 baris referensi (`Row 3` atau `Row 11`) dan samakan semua `horizontalAlignment`, `verticalAlignment`, `wrapStrategy`, `fontFamily`, `fontSize`, `bold`, `italic` — dilarang keras menebak alignment (khususnya `Col D`, `G`, `H` yang wajib `CENTER`, bukan `LEFT`).
 - Jika hanya memperbaiki format, gunakan `repeatCell` dengan `fields` spesifik (misalnya `"userEnteredFormat.horizontalAlignment"`) agar value, hyperlink, formula, dan dropdown tetap utuh.
+
+### 3D. Dropdown Chip, Blok Unplanned & Sinkron Jira → Sheet (WAJIB — pelajaran dari kesalahan sebelumnya)
+
+1. **Dropdown `Status` (`Col E`) dan `Priority` (`Col F`) harus `strict: true` + `showCustomUi: true`.** Itulah yang membuat tampilannya chip berwarna. Rule tanpa `strict` tampil sebagai dropdown polos dan chip hilang.
+   - **Dilarang** memakai `setDataValidation` tanpa `"strict": true`, dan jangan menimpa rule di baris yang sudah benar tanpa perlu.
+   - Untuk baris baru, **salin rule dari baris yang sudah benar**: `copyPaste` dengan `pasteType: PASTE_DATA_VALIDATION` dari 1 sel `Col E`/`Col F` di blok utama. Rule itu menyalin tampilan chip persis (warna chip tidak bisa diatur lewat API).
+   - Nilai `Status` yang valid mengikuti status Jira: `Todo`, `In Progress`, `Review`, `QA`, `Hold`, `Done`. Kalau menambah nilai, sertakan `"strict": true` pada rule baru di seluruh `E3:E<akhir blok>`.
+2. **Angka wajib `numberValue`**, bukan `stringValue`: `SP` (`Col I`) dan jam harian (`L..T`). `stringValue` membuat `=SUM(...)` mengabaikan sel itu. Setelah menulis, cek `inspect-cell` memberi `effectiveValue.numberValue` dan Total SP/Total H sesuai hitungan manual.
+3. **Task yang epic-nya sudah ada di blok sprint tidak boleh masuk blok `ADDITIONAL / UNPLANNED`.** Tempatkan di bawah epic yang sama (sisipkan baris di dalam grup epic, lalu gabung ulang merge `Col A`/`Col C` dan Total `U`/`V` di blok PIC itu). Blok `UNPLANNED` hanya untuk hotfix/request yang epic-nya tidak ada di sprint.
+   - Task Done yang ada di sprint Jira tapi belum di sheet (carry-over dari sprint sebelumnya): isi `Note` = `Carry-over Sprint <nama>`, `Col K` = `P`, kolom jam `L..T` dikosongkan (jam dikerjakan di sprint lama, jangan menambah `Total H`).
+4. **Sisipkan baris** dengan `insertDimension` (`inheritFromBefore: false` kalau baris di atasnya adalah divider abu), lalu `copyPaste` `PASTE_FORMAT` + `PASTE_DATA_VALIDATION` dari baris acuan (per rentang kolom `A..T` dan `W..Y`, **jangan** `U..V` karena merge). Reset `L..T` ke putih sebelum mewarnai sel jam.
+5. **Saat menulis satu baris penuh dengan `updateCells`, jangan sertakan `U`/`V` sebagai `{}`.** Dengan `fields: userEnteredValue` sel kosong itu menghapus rumus Total. Tulis rentang `A..T` dan `W..Y` terpisah, atau tulis ulang rumus `U`/`V` sesudahnya.
+6. **Re-anchor merge Total** (`U`/`V`) bila baris disisipkan di awal blok PIC: unmerge, merge ulang dari baris pertama blok, tulis rumus `=SUM(I<awal>:I<akhir>)` dan `=SUM(L<awal>:T<akhir>)`, lalu `PASTE_FORMAT` dari sel Total lain agar tetap bold 11.
+7. **Sinkron status Jira → sheet**: ambil sprint aktif dengan `searchJiraIssuesUsingJql` (`project = MEM AND sprint in openSprints()`), bandingkan per `MEM-xxxx` dengan `Col E`, lalu tulis hanya sel yang berbeda dengan `updateCells` `fields: userEnteredValue` (rule dropdown tetap utuh). Tampilkan daftar selisih ke user sebelum menulis.
+8. **Verifikasi setelah tulis (WAJIB):** baca ulang rentang yang berubah; `inspect-cell` 1 sel baru di `Col D` (hyperlink), `E`/`F` (`strict: true`), `I` (`numberValue`), `U`/`V` (bold, nilai benar); pastikan tidak ada merge terputus.
 
 ---
 
